@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: dim_locations
+    description: One row per taxi zone.
+    columns:
+      - name: location_key
+        data_tests: [not_null, unique]
+  - name: fct_trips
+    description: One row per accepted ingested trip record.
+    columns:
+      - name: trip_id
+        data_tests: [not_null, unique]
+      - name: pickup_date
+        data_tests: [not_null]
+      - name: pickup_location_key
+        data_tests:
+          - relationships:
+              to: ref('dim_locations')
+              field: location_key
+      - name: dropoff_location_key
+        data_tests:
+          - relationships:
+              to: ref('dim_locations')
+              field: location_key
+  - name: daily_taxi_report
+    description: One row per pickup date and pickup borough.
+    columns:
+      - name: pickup_date
+        data_tests: [not_null]
+      - name: pickup_borough
+        data_tests: [not_null]

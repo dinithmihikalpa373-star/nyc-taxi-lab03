@@ -1,0 +1,8 @@
+[project]
+name = "nyc-taxi-modeling"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = ["dbt-core==1.9.4", "dbt-postgres==1.9.0"]
+
+[tool.uv]
+package = false
