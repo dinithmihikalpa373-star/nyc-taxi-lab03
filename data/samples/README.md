@@ -1,0 +1,2 @@
+# Bundled synthetic classroom data
+These are invented records in a subset of NYC TLC column names, not actual TLC records or authoritative zone IDs. January has 4 source rows (3 accepted, fare 60); February 2 (fare 40, missing tip column); March 2 (fare 30, one unknown pickup zone). Corrected January has 2 accepted rows (fare 33). Do not edit these fixtures; copy to the ignored working cache. No source downloads are used.

@@ -69,7 +69,7 @@ def load_month(month, env_file='.env', force=False, fail_after_delete=False):
             try:
                 with conn.cursor() as err_cur:
                     err_cur.execute("""
-                        INSERT INTO meta.ingestion_failures (source_month, error_message, failed_at)
+                        INSERT INTO meta.ingestion_failures (source_month, error, failed_at)
                         VALUES (%s, %s, clock_timestamp())
                     """, (month, str(e)))
                 conn.commit()
